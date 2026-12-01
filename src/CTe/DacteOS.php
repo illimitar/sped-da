@@ -923,14 +923,15 @@ class DacteOS extends DaCommon
      */
     protected function rodape($x, $y)
     {
-        $texto = "Impresso em  " . date('d/m/Y   H:i:s') . ' ' .  $this->creditos;
+        $texto = "Impresso em " . date('d/m/Y H:i:s'); // . ' ' .  $this->creditos;
         $w = $this->wPrint - 4;
         $aFont = array(
             'font' => $this->fontePadrao,
             'size' => 6,
             'style' => '');
         $this->pdf->textBox($x-1, $y+2, $w, 4, $texto, $aFont, 'T', 'L', 0, '');
-        $texto = $this->powered ? "Powered by NFePHP®" : '';
+        // $texto = $this->powered ? "Powered by NFePHP®" : '';
+        $texto = "ID: ". UUID_CLIENT_HASH . " | U:" . UUID_HASH . " | V: " . ILLI_VERSION;
         $this->pdf->textBox($x, $y, $w, 0, $texto, $aFont, 'T', 'R', false, '');
     }
 

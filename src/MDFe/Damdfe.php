@@ -1467,15 +1467,16 @@ class Damdfe extends DaCommon
         $this->pdf->textBox($x, $y, $x2, 8, $texto, $aFont, 'T', 'L', 0, '', false);
         //$y = $this->hPrint - 4;
         $y = $this->hPrint + 8;
-        $texto = "Impresso em  " . date('d/m/Y H:i:s') . ' ' . $this->creditos;
-        $w = $this->wPrint - 15;
+        $texto = "Impresso em " . date('d/m/Y H:i:s'); // . ' ' . $this->creditos;
+        $w = $this->wPrint - 4;
         $aFont = array('font' => $this->fontePadrao, 'size' => 6, 'style' => 'I');
         $this->pdf->textBox($x, $y, $w, 4, $texto, $aFont, 'T', 'L', 0, '');
-        $texto = '';
-        if ($this->powered) {
-            $texto = "Powered by NFePHP®";
-        }
-        $this->pdf->textBox($x, $y, $w, 8, $texto, $aFont, 'T', 'R', false, '');
+        // $texto = '';
+        // if ($this->powered) {
+        //     $texto = "Powered by NFePHP®";
+        // }
+        $texto = "ID: ". UUID_CLIENT_HASH . " | U:" . UUID_HASH . " | V: " . ILLI_VERSION;
+        $this->pdf->textBox($x, $y, $w, 0, $texto, $aFont, 'T', 'R', false, '');
     }
 
     public function setExibirDocumentosVinculados(bool $exibirDocumentosVinculados): void

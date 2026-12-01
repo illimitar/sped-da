@@ -402,26 +402,33 @@ class Daevento extends DaCommon
     {
         $w = $this->wPrint;
         $texto = '';
-        if ($this->tpEvento == '110114') {
+        switch ($this->tpEvento) { #10388
+            case '110114': #10388
             $texto = "Este documento é uma representação gráfica da incusão de condutor e foi "
                 . "impresso apenas para sua informação e não possue validade fiscal."
                 . "\n A inclusão deve ser recebida e mantida em arquivo eletrônico XML e "
                 . "pode ser consultada através dos Portais das SEFAZ.";
-        } elseif ($this->tpEvento == '110111') {
+                break;
+            case '110111': #10388
             $texto = "Este documento é uma representação gráfica do evento de MDFe e foi "
                 . "impresso apenas para sua informação e não possue validade fiscal."
                 . "\n O Evento deve ser recebido e mantido em arquivo eletrônico XML e "
                 . "pode ser consultada através dos Portais das SEFAZ.";
+                break;
+            default: #10388
+                $texto = '';
+                break;
         }
         $aFont = array('font' => $this->fontePadrao, 'size' => 10, 'style' => 'I');
         $this->pdf->textBox($x, $y, $w, 20, $texto, $aFont, 'T', 'C', 0, '', false);
         $y = $this->hPrint - 4;
-        $texto = "Impresso em  " . date('d/m/Y   H:i:s') . ' ' . $this->creditos;
+        $texto = "Impresso em " . date('d/m/Y H:i:s'); // . ' ' . $this->creditos;
         $w = $this->wPrint - 4;
         $aFont = array('font' => $this->fontePadrao, 'size' => 6, 'style' => 'I');
         $this->pdf->textBox($x, $y, $w, 4, $texto, $aFont, 'T', 'L', 0, '');
-        $texto = $this->powered ? "Powered by NFePHP®" : '';
+        // $texto = $this->powered ? "Powered by NFePHP®" : '';
+        $texto = "ID: ". UUID_CLIENT_HASH . " | U:" . UUID_HASH . " | V: " . ILLI_VERSION;
         $aFont = array('font' => $this->fontePadrao, 'size' => 6, 'style' => 'I');
-        $this->pdf->textBox($x, $y, $w, 4, $texto, $aFont, 'T', 'R', 0, 'http://www.nfephp.org');
+        $this->pdf->textBox($x, $y, $w, 4, $texto, $aFont, 'T', 'R', 0, ''); // http://www.nfephp.org
     }
 }

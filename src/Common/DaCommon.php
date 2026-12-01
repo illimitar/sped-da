@@ -118,16 +118,16 @@ class DaCommon extends Common
             $this->debugmode = $activate;
         }
         if ($this->debugmode) {
-            //ativar modo debug
-            error_reporting(E_ALL);
-            ini_set('display_errors', 'On');
+            // //ativar modo debug
+            // error_reporting(E_ALL);
+            // ini_set('display_errors', 'On');
             set_error_handler(function (int $errnum, string $errmsg, string $errfile, int $errline) {
                 throw new \Exception("Erro identificado $errnum: '$errmsg' $errfile [linha:" . $errline . "]");
             });
         } else {
-            //desativar modo debug
-            error_reporting(0);
-            ini_set('display_errors', 'Off');
+            // //desativar modo debug
+            // error_reporting(0);
+            // ini_set('display_errors', 'Off');
         }
         return $this->debugmode;
     }
