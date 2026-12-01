@@ -2827,16 +2827,14 @@ class Danfe extends DaCommon
     }
 
     /**
-     * descricaoProduto
-     * Monta a string de descrição de cada Produto
-     *
-     * @name   descricaoProduto
+     * Informações complementares do item (infAdProd, ANVISA, lote, impostos e FCI),
+     * sem a descrição (xProd). Usada pela Danfe e pela DanfeRtc. #ILLI-4249
      *
      * @param DOMNode itemProd
      *
-     * @return string descricao do produto
+     * @return string
      */
-    protected function descricaoProduto($itemProd)
+    protected function complementoDescricaoProduto($itemProd)
     {
         $prod       = $itemProd->getElementsByTagName('prod')->item(0);
         $ICMS       = $itemProd->getElementsByTagName("ICMS")->item(0);
@@ -2917,6 +2915,24 @@ class Danfe extends DaCommon
 
         $tmp_ad = $infAdProd . ($this->descProdInfoComplemento ? $loteTxt . $impostos . $nFCI : '');
         //$tmp_ad = $infAdProd . ($this->descProdInfoComplemento ? $loteTxt . $nFCI : '');
+
+        return $tmp_ad;
+    }
+
+    /**
+     * descricaoProduto
+     * Monta a string de descrição de cada Produto
+     *
+     * @name   descricaoProduto
+     *
+     * @param DOMNode itemProd
+     *
+     * @return string descricao do produto
+     */
+    protected function descricaoProduto($itemProd)
+    {
+        $prod   = $itemProd->getElementsByTagName('prod')->item(0);
+        $tmp_ad = $this->complementoDescricaoProduto($itemProd);
         $texto  = $prod->getElementsByTagName("xProd")->item(0)->nodeValue
             . (strlen($tmp_ad) != 0 ? "\n    " . $tmp_ad : '');
         //decodifica os caracteres html no xml

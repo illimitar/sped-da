@@ -452,7 +452,9 @@ class DanfeRtc extends Danfe
         $this->pdf->textBox($xQtd, $y + $lh, $cols[2], $lh, $un === '' ? '' : '[' . $un . ']', $aFont, 'T', 'C', 0, '');
 
         $xUnit = $xQtd + $cols[2];
-        $this->pdf->textBox($xUnit, $y, $cols[3], $lh, $this->textoNumero($prod, 'vUnCom'), $aFont, 'T', 'R', 0, '');
+        // Mesmas casas decimais da Danfe clássica: o vUnCom aceita até 10 casas no XML. #ILLI-4249
+        $vUnCom = number_format((float) $this->getTagValue($prod, 'vUnCom'), $this->vUnComCasasDec, ',', '.');
+        $this->pdf->textBox($xUnit, $y, $cols[3], $lh, $vUnCom, $aFont, 'T', 'R', 0, '');
         $xTotal = $xUnit + $cols[3];
         $this->pdf->textBox($xTotal, $y, $cols[4], $lh, $this->textoNumero($prod, 'vProd'), $aFont, 'T', 'R', 0, '');
 
@@ -498,7 +500,8 @@ class DanfeRtc extends Danfe
         // O modelo da NT não tem a coluna do código, que o MOC (Anexo II, 3.1.7) não deixa suprimir:
         // vai no início da descrição, que quebra em linhas sem encolher a fonte.
         $nome = $codigo === '' ? $nome : $codigo . ' - ' . $nome;
-        $info = $this->getTagValue($det, 'infAdProd');
+        // Mesmas informações do item da Danfe clássica: infAdProd, ANVISA, lote, impostos e FCI. #ILLI-4249
+        $info = trim(html_entity_decode($this->complementoDescricaoProduto($det)));
         // O textBox sem $force avança uma linha por tamanho da fonte (fontSize, em mm): as alturas
         // saem da fonte usada, não de um valor fixo. A 1ª linha do nome ocupa a linha da grade ($lh).
         $nNome = max(1, (int) $this->pdf->getNumLines($nome, $wDesc, $aFont));
@@ -785,18 +788,16 @@ class DanfeRtc extends Danfe
      */
     protected function cstItem($det)
     {
-        $ibscbs = $this->primeiroFilho($det->getElementsByTagName('imposto')->item(0), 'IBSCBS');
-        $cst = $this->getTagValue($ibscbs, 'CST');
-        if ($cst !== '') {
-            return $cst;
-        }
+        // Coluna CST do MOC: origem + CST (ou CSOSN) do ICMS, como na Danfe clássica (#13318).
+        // A NT 2026.010 não muda essa coluna; o CST do IBS/CBS já está no cClassTrib. #ILLI-4249
         $icms = $det->getElementsByTagName('ICMS')->item(0);
-        $cst = $this->getTagValue($icms, 'CST');
-        if ($cst === '') {
-            $cst = $this->getTagValue($icms, 'CSOSN');
+        if (empty($icms)) {
+            return '';
         }
 
-        return $cst;
+        return $this->getTagValue($icms, 'orig')
+            . $this->getTagValue($icms, 'CST')
+            . $this->getTagValue($icms, 'CSOSN');
     }
 
     /**
