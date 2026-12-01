@@ -67,7 +67,8 @@ class Daevento extends DaCommon
         '112140', #ILLI-2647
         '112150', #ILLI-2647
         "110130", #ILLI-2647
-        "110131" #ILLI-2647
+        "110131", #ILLI-2647
+        "110300"  #ILLI-4144
     ];
 
     private $dom;
